@@ -55,8 +55,8 @@ catalogs:
       specifier: 9.5.3
       version: 9.5.3
     hono:
-      specifier: 4.13.16
-      version: 4.13.16
+      specifier: 4.13.26
+      version: 4.13.26
     http-status-codes:
       specifier: 2.3.0
       version: 2.3.0
@@ -296,10 +296,10 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: 'catalog:'
-        version: 2.1.6(hono@4.13.16)
+        version: 2.1.6(hono@4.13.26)
       '@hono/zod-validator':
         specifier: 'catalog:'
-        version: 0.8.0(hono@4.13.16)(zod@4.4.3)
+        version: 0.8.0(hono@4.13.26)(zod@4.4.3)
       '@peretyn/org-roles':
         specifier: workspace:*
         version: link:../../packages/org-roles
@@ -320,7 +320,7 @@ importers:
         version: 0.45.2(@types/pg@8.20.0)(kysely@0.28.17)(pg@8.21.0)
       hono:
         specifier: 'catalog:'
-        version: 4.13.16
+        version: 4.13.26
       http-status-codes:
         specifier: 'catalog:'
         version: 2.3.0
@@ -5582,12 +5582,12 @@ packages:
   hermes-parser@0.25.1:
     resolution: {integrity: sha512-6pEjquH3rqaI6cYAXYPcz9MS4rY6R4ngRgrgfDshRptUZIc3lw0MCIJIGDj9++mfySOuPTHB4nrSW99BCvOPIA==}
 
-  hono@4.12.23:
-    resolution: {integrity: sha512-eIaZ9qDgu7XV0pxOCrg7/WhnQ6Ivm22UcxhXx/A3dcbqbbYgBEkc6e/J/s7j2tS96zoB0S9VBdLwQNCWwUo4LA==}
-    engines: {node: '>=16.9.0'}
-
   hono@4.13.16:
     resolution: {integrity: sha512-AOLOEhvrV+iH92xXCnFr/5+3KjPKcI3xP63XJtX5spAnkznPdHijlIsUTpi7/9EhWqrTCekw5c5zh1K+YsVw7A==}
+    engines: {node: '>=16.9.0'}
+
+  hono@4.13.26:
+    resolution: {integrity: sha512-VHFrQfA69ha3J0bpxZ0P0GgoKVv6vMH6kmhYC5jmWfRrDt3z5GspR7UrCSyDAc63reI9VvsfdWvPUXjzNU3xYQ==}
     engines: {node: '>=16.9.0'}
 
   html-void-elements@3.0.0:
@@ -7565,6 +7565,7 @@ packages:
 
   tw-animate-css@1.4.0:
     resolution: {integrity: sha512-7bziOlRqH0hJx80h/3mbicLW7o8qLsH5+RaLR2t+OHM3D0JlWGODQKQ4cxbK7WlvmUxpcj6Kgu6EKqjrGFe3QQ==}
+    deprecated: Versions prior to 1.5.0 are no longer maintained. Please update to version 1.5.0+
 
   tweetnacl@0.14.5:
     resolution: {integrity: sha512-KXXFFdAbFXY4geFIwoyNK+f5Z1b7swfXABfL7HXCmoIWMKU3dmS26672A4EeQtDzLKy7SXmfBu51JolvEKwtGA==}
@@ -8922,17 +8923,17 @@ snapshots:
       protobufjs: 7.6.6
       yargs: 17.7.2
 
-  '@hono/node-server@1.19.14(hono@4.12.23)':
-    dependencies:
-      hono: 4.12.23
-
-  '@hono/node-server@2.1.6(hono@4.13.16)':
+  '@hono/node-server@1.19.14(hono@4.13.16)':
     dependencies:
       hono: 4.13.16
 
-  '@hono/zod-validator@0.8.0(hono@4.13.16)(zod@4.4.3)':
+  '@hono/node-server@2.1.6(hono@4.13.26)':
     dependencies:
-      hono: 4.13.16
+      hono: 4.13.26
+
+  '@hono/zod-validator@0.8.0(hono@4.13.26)(zod@4.4.3)':
+    dependencies:
+      hono: 4.13.26
       zod: 4.4.3
 
   '@humanfs/core@0.19.2':
@@ -9178,7 +9179,7 @@ snapshots:
 
   '@modelcontextprotocol/sdk@1.29.0(supports-color@10.2.2)':
     dependencies:
-      '@hono/node-server': 1.19.14(hono@4.12.23)
+      '@hono/node-server': 1.19.14(hono@4.13.16)
       ajv: 8.20.0
       ajv-formats: 3.0.1
       content-type: 1.0.5
@@ -9188,7 +9189,7 @@ snapshots:
       eventsource-parser: 3.1.0
       express: 5.2.1(supports-color@10.2.2)
       express-rate-limit: 8.5.2(express@5.2.1(supports-color@10.2.2))
-      hono: 4.12.23
+      hono: 4.13.16
       jose: 6.2.3
       json-schema-typed: 8.0.2
       pkce-challenge: 5.0.1
@@ -12907,9 +12908,9 @@ snapshots:
     dependencies:
       hermes-estree: 0.25.1
 
-  hono@4.12.23: {}
-
   hono@4.13.16: {}
+
+  hono@4.13.26: {}
 
   html-void-elements@3.0.0: {}
 
