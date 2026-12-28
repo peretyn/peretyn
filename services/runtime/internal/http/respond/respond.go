@@ -157,6 +157,14 @@ func failure(w http.ResponseWriter, r *http.Request, report failureReport) {
 	Error(w, report.StatusCode, report.message)
 }
 
+func EngineStatusCode(err error) int {
+	if err == nil {
+		return http.StatusOK
+	}
+	code, _ := engineStatus(err)
+	return code
+}
+
 func engineStatus(err error) (int, string) {
 	encoded := servererrors.NewEncodedError(servererrors.ConvertToEncodedErrorCode(status.Convert(err)), err.Error())
 	code := encoded.HTTPStatus()

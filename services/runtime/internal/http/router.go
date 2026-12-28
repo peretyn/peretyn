@@ -21,6 +21,7 @@ type Deps struct {
 	InternalSecret         string
 	RequestTimeout         time.Duration
 	InternalRequestTimeout time.Duration
+	Observe                func(engine.Call)
 }
 
 func health(w http.ResponseWriter, _ *http.Request) {
@@ -33,7 +34,7 @@ func NewPublicHandler(deps Deps) http.Handler {
 
 	mux.HandleFunc("GET /healthz", health)
 	auth.Routes(mux, requireToken)
-	engine.Routes(mux, engine.Deps{RequireToken: requireToken, FGA: deps.FGA, Logger: deps.Logger})
+	engine.Routes(mux, engine.Deps{RequireToken: requireToken, FGA: deps.FGA, Logger: deps.Logger, Observe: deps.Observe})
 
 	return respond.Logging(deps.Logger, respond.WithTimeout(deps.RequestTimeout, mux))
 }
