@@ -162,12 +162,18 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 25.9.1
+      '@types/pg':
+        specifier: 'catalog:'
+        version: 8.20.0
       eslint:
         specifier: 'catalog:'
         version: 9.39.4(jiti@2.7.0)(supports-color@10.2.2)
       execa:
         specifier: 'catalog:'
         version: 9.5.3
+      pg:
+        specifier: 'catalog:'
+        version: 8.21.0
       testcontainers:
         specifier: 'catalog:'
         version: 12.2.0(supports-color@10.2.2)

@@ -23,6 +23,8 @@ export interface RuntimeOptions {
   databaseUrl: string;
   port: number;
   internalPort: number;
+  binary?: string;
+  requestTimeout?: string;
 }
 
 export async function startRuntime(options: RuntimeOptions): Promise<RuntimeProcess> {
@@ -42,13 +44,14 @@ export async function stopRuntime(runtime: RuntimeProcess | undefined): Promise<
 }
 
 function spawnRuntime(options: RuntimeOptions): Subprocess {
-  return execa(RUNTIME_BINARY, [], {
+  return execa(options.binary ?? RUNTIME_BINARY, [], {
     env: {
       PERETYN_RUNTIME_DATABASE_URL: options.databaseUrl,
       PERETYN_RUNTIME_ADDR: `:${options.port}`,
       PERETYN_RUNTIME_INTERNAL_ADDR: `:${options.internalPort}`,
       PERETYN_INTERNAL_SECRET: E2E_INTERNAL_SECRET,
       PERETYN_LOG_LEVEL: 'error',
+      ...(options.requestTimeout && { PERETYN_REQUEST_TIMEOUT: options.requestTimeout }),
     },
     reject: false,
   });
